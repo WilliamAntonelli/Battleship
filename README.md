@@ -87,5 +87,3 @@ Coleções:
 ## Licença
 - Projeto acadêmico sem fins lucrativos.  
 - Sinta-se livre para estudar e melhorar.  
-## 📂 Estrutura do Projeto
-
