@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <title>Apresentação Battleship</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="https://unpkg.com/reveal.js/dist/reveal.css">
+    <link rel="stylesheet" href="https://unpkg.com/reveal.js/dist/theme/simple.css" id="theme">
+
+    <style>
+      body {
+        margin: 0;
+        background: #d6f0ff;
+      }
+
+      .reveal {
+        background: transparent;
+        color: #0f172a;
+      }
+
+      .reveal h1,
+      .reveal h2,
+      .reveal h3 {
+        color: #0f172a;
+        text-shadow: none;
+      }
+
+      .reveal p,
+      .reveal li,
+      .reveal small {
+        color: #111827;
+      }
+
+      .reveal section img {
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.35);
+        max-height: 400px;
+        object-fit: cover;
+      }
+
+      .code-explain {
+        margin-top: 0.8rem;
+        font-size: 0.7em;
+        line-height: 1.4;
+      }
+
+      pre code {
+        font-size: 0.6em;
+        line-height: 1.3;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides">
+
+        <section>
+          <h1>Battleship</h1>
+          <h3>William Salvador Antonelli</h3>
+          <img src="imagens/imagem01.jpg" alt="Tela do jogo Battleship">
+        </section>
+
+        <section>
+          <h2>Entrada na fila</h2>
+          <img src="imagens/imagem02.jpg" alt="Tela do jogo Battleship">
+          <ul>
+            <li><strong>queue.push</strong> → adiciona o jogador ao final da fila</li>
+            <li><strong>joinedAt</strong> → registra quando entrou (para mostrar tempo na fila)</li>
+            <li><strong>status: "waiting"</strong> → identifica que ele ainda não está jogando</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Verificando se dá para iniciar um jogo</h2>
+          <img src="imagens/imagem03.jpg" alt="Tela do jogo Battleship">
+          <ul>
+            <li>Quando a fila tem pelo menos 2 jogadores</li>
+            <li>matchInProgress == false → não existe jogo rodando</li>
+            <li>Chama startMatch() passando os dois primeiros da fila</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Início da Próxima Partida Após o Final</h2>
+          <img src="imagens/imagem04.jpg" alt="Tela do jogo Battleship">
+          <ol>
+            <li>O perdedor volta pro fim da fila</li>
+            <li>O vencedor continua jogando</li>
+            <li>Remove o perdedor da primeira posição</li>
+            <li>Chama uma nova partida com: vencedor vs primeiro da fila</li>
+          </ol>
+        </section>
+
+        <section>
+          <h2>Posicionamento dos Navios</h2>
+          <img src="imagens/imagem05.jpg" alt="Tela do jogo Battleship">
+          <ol>
+            <li>piece.dataset.size pega o tamanho do navio</li>
+            <li>dataset.orientation indica se está horizontal/vertical</li>
+            <li>Código valida se pode colocar ali</li>
+            <li>Garante que navios não se sobrepõem</li>
+            <li>Salva a posição no tabuleiro do jogador</li>
+          </ol>
+        </section>
+
+        <section>
+          <h2>Ataque</h2>
+          <img src="imagens/imagem06.jpg" alt="Tela do jogo Battleship">
+          <ol>
+            <li>Jogador envia coordenadas (x,y)</li>
+            <li>O servidor verifica se é acerto</li>
+            <li>Envia o resultado para todos no lobby: jogadores e espectadores</li>
+          </ol>
+        </section>
+
+        <section>
+          <h2>Conexão WebRTC</h2>
+          <img src="imagens/imagem07.jpg" alt="Tela do jogo Battleship">
+          <ol>
+            <li>new RTCPeerConnection cria a conexão de vídeo/áudio</li>
+            <li>STUN server permite encontrar IP externo</li>
+            <li>Quando um stream chega, coloca no elemento &lt;video&gt;</li>
+          </ol>
+        </section>
+
+        <section>
+          <h2>Captura para Gravação</h2>
+          <img src="imagens/imagem08.jpg" alt="Tela do jogo Battleship">
+          <ol>
+            <li>getDisplayMedia captura a tela inteira do jogador</li>
+            <li>Pode incluir áudio</li>
+            <li>MediaRecorder cria o gravador que gera o vídeo .webm</li>
+          </ol>
+        </section>
+
+        <section>
+          <h2>Salvando a Gravação</h2>
+          <img src="imagens/imagem09.jpg" alt="Tela do jogo Battleship">
+          <ol>
+            <li>Junta os pedaços filmados em Blob</li>
+            <li>Envia para o servidor como upload</li>
+            <li>API salva no MongoDB/GridFS</li>
+          </ol>
+        </section>
+
+        <section>
+          <h2>Estrutura da Partida</h2>
+          <img src="imagens/imagem10.jpg" alt="Tela do jogo Battleship">
+          <ol>
+            <li>players[] → quem está jogando</li>
+            <li>boards{} → tabuleiros dos dois</li>
+            <li>ready{} → controle “pronto” para iniciar</li>
+            <li>turn → controla qual jogador pode atacar</li>
+          </ol>
+        </section>
+
+        <section>
+          <h2>Sistema de Banimento</h2>
+          <img src="imagens/imagem11.jpg" alt="Tela do jogo Battleship">
+          <ol>
+            <li>Cada voto soma +1</li>
+            <li>Ao chegar a 3 votos → servidor expulsa</li>
+          </ol>
+        </section>
+
+        <section>
+          <h2>Registro de Vitória</h2>
+          <img src="imagens/imagem12.jpg" alt="Tela do jogo Battleship">
+          <ol>
+            <li>Salva a vitória no MongoDB</li>
+            <li>Atualiza data da última vitória</li>
+            <li>Ranking usa esses valores</li>
+          </ol>
+        </section>
+
+        <section>
+          <h2>Estrutura do Jogador (MongoDB)</h2>
+          <img src="imagens/imagem13.jpg" alt="Tela do jogo Battleship">
+          <ol>
+            <li>Cada usuário tem seu perfil</li>
+            <li>Ranking consulta vitórias</li>
+            <li>Recentes mostram lastVictoryAt</li>
+          </ol>
+        </section>
+
+        <section>
+          <h2>Final</h2>
+          <ul>
+          <li>Entre para jogar:</li>
+          <li>https://ine5646.william.antonelli.vms.ufsc.br/</li>
+          </ul>
+          <p>Obrigado! 👾</p>
+        </section>
+
+      </div>
+    </div>
+    <script src="https://unpkg.com/reveal.js/dist/reveal.js"></script>
+    <script>
+      Reveal.initialize({
+        hash: true,
+        slideNumber: true,
+        transition: 'slide'
+      });
+    </script>
+  </body>
+</html>
+

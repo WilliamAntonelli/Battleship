@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <title>Battleship vs Bot</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="main-shell">
+    <header>
+      <div class="brand">
+        <div>
+          <div class="brand-title">Battleship vs Bot</div>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="icon-btn" onclick="window.location.href='/'">
+          <span>⏎</span>
+          <span>sair</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <div class="two-column" style="max-width:1100px;width:100%">
+        <section class="panel">
+          <div class="panel-header">
+            <strong>Batalha contra o bot</strong>
+            <span id="playerInfo"></span>
+          </div>
+
+          <div class="two-column" style="gap:0.75rem;margin-bottom:0.75rem;">
+            <div>
+              <div style="font-size:0.8rem;margin-bottom:0.25rem">Meu tabuleiro</div>
+              <div id="playerBoard" class="board"></div>
+            </div>
+            <div>
+              <div style="font-size:0.8rem;margin-bottom:0.25rem">Bot</div>
+              <div id="botBoard" class="board"></div>
+            </div>
+          </div>
+
+          <div class="status" id="botStatus" style="margin-top:0.75rem"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/botGame.js"></script>
+</body>
+</html>
+

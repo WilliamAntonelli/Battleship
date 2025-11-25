@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <title>Battleship</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="main-shell">
+    <header>
+      <div class="brand">
+        <div>
+          <div class="brand-title">Battleship</div>
+        </div>
+      </div>
+
+      <div class="actions"></div>
+    </header>
+
+    <main>
+      <div class="card-grid">
+        <section class="card">
+          <div class="card-inner">
+            <h2>Cadastro</h2>
+            <p>Eu deixo o jogador criar só um perfil rápido com nickname, senha e avatar.</p>
+
+            <form id="registerForm">
+              <div class="form-grid">
+                <div>
+                  <label for="regNickname">Nickname</label>
+                  <input id="regNickname" name="nickname" type="text" autocomplete="off" required>
+                </div>
+                <div>
+                  <label for="regPassword">Senha</label>
+                  <input id="regPassword" name="password" type="password" required>
+                </div>
+              </div>
+
+              <div style="margin-top:0.75rem">
+                <label>Avatar</label>
+                <div class="avatar-options">
+                  <label class="avatar-option">
+                    <input type="radio" name="avatarPreset" value="avatar1" checked>
+                    <span class="avatar1">🚢</span>
+                  </label>
+                  <label class="avatar-option">
+                    <input type="radio" name="avatarPreset" value="avatar2">
+                    <span class="avatar2">🌊</span>
+                  </label>
+                  <label class="avatar-option">
+                    <input type="radio" name="avatarPreset" value="avatar3">
+                    <span class="avatar3">🎯</span>
+                  </label>
+                </div>
+                <div style="margin-top:0.75rem">
+                  <label for="avatarUpload">Ou uma imagem</label>
+                  <input id="avatarUpload" type="file" accept="image/*">
+                </div>
+              </div>
+
+              <div class="actions-row">
+                <button type="submit" class="btn">Criar perfil</button>
+              </div>
+
+              <div id="registerStatus" class="status"></div>
+            </form>
+
+            <div class="hero-copy">
+              Depois do cadastro o jogador já pode testar o bot ou entrar no lobby online.
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-inner">
+            <h2>Entrar</h2>
+            <p>Se o jogador já existe, eu faço o login direto no Mongo e continuo com o mesmo avatar.</p>
+
+            <form id="loginForm">
+              <div class="form-grid">
+                <div>
+                  <label for="loginNickname">Nickname</label>
+                  <input id="loginNickname" name="nickname" type="text" autocomplete="off" required>
+                </div>
+                <div>
+                  <label for="loginPassword">Senha</label>
+                  <input id="loginPassword" name="password" type="password" required>
+                </div>
+              </div>
+
+              <div class="actions-row">
+                <button type="submit" class="btn">Entrar no lobby</button>
+                <button type="button" class="btn secondary" id="botButton">Jogar com o bot</button>
+                <button type="button" class="btn outline" id="slidesButton">Apresentação</button>
+              </div>
+
+              <div id="loginStatus" class="status"></div>
+            </form>
+
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

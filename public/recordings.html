@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <title>Replays Battleship</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="main-shell">
+    <header>
+      <div class="brand">
+        <div class="brand-logo">BS</div>
+        <div>
+          <div class="brand-title">Replays</div>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="icon-btn" onclick="window.location.href='lobby.html'">
+          <span>⏎</span>
+          <span>voltar</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <div class="card-grid" style="max-width:1100px;">
+        <section class="card" style="grid-column: span 2;">
+          <div class="card-inner">
+            <h2>Minhas gravações</h2>
+            <p>Eu guardo só as partidas dos últimos 15 dias, respeitando o limite de 1 GB.</p>
+
+            <div class="two-column" style="gap:1rem;">
+              <div class="panel">
+                <div class="panel-header">
+                  <strong>Lista de replays</strong>
+                  <span id="recsCount"></span>
+                </div>
+                <div class="list">
+                  <ul id="recsList"></ul>
+                </div>
+              </div>
+
+              <div class="panel">
+                <div class="panel-header">
+                  <strong>Visualização</strong>
+                </div>
+                <video id="replayVideo" controls style="width:100%;border-radius:0.9rem;max-height:420px;"></video>
+                <div class="status" id="replayInfo"></div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/recordings.js"></script>
+</body>
+</html>

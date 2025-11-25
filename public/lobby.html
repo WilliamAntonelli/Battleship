@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <title>Battleship</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="main-shell">
+    <header>
+      <div class="brand">
+        <div class="brand-title">Battleship</div>
+      </div>
+      <div class="actions">
+        <button class="icon-btn" id="audioToggle">
+          <span>🔊</span>
+          <span>áudio</span>
+        </button>
+        <button class="icon-btn" id="recordToggle">
+          <span>⏺</span>
+          <span>gravar</span>
+        </button>
+        <button class="icon-btn" id="recordingsButton">
+          <span>🎬</span>
+          <span>replays</span>
+        </button>
+        <button class="icon-btn" id="profileButton">
+          <span>👤</span>
+          <span>perfil</span>
+        </button>
+        <button class="icon-btn" id="themeToggle">
+          <span>🌓</span>
+          <span>modo</span>
+        </button>
+        <button class="icon-btn" onclick="window.location.href='/'">
+          <span>⏎</span>
+          <span>sair</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+
+      <div class="top-layout">
+        <section class="panel">
+          <div class="panel-header">
+            <strong>Tabuleiros</strong>
+            <span id="turnLabel"></span>
+          </div>
+
+          <div id="shipDockInfo" style="font-size:0.8rem;margin-bottom:0.25rem">
+            Meus navios (arrastar para o tabuleiro, botão direito gira)
+          </div>
+
+          <div id="shipDock" class="ship-dock">
+            <div class="ship-piece" draggable="true" data-size="4" data-orientation="horizontal">
+              <div class="ship-cell"></div>
+              <div class="ship-cell"></div>
+              <div class="ship-cell"></div>
+              <div class="ship-cell"></div>
+            </div>
+            <div class="ship-piece" draggable="true" data-size="3" data-orientation="horizontal">
+              <div class="ship-cell"></div>
+              <div class="ship-cell"></div>
+              <div class="ship-cell"></div>
+            </div>
+            <div class="ship-piece" draggable="true" data-size="3" data-orientation="horizontal">
+              <div class="ship-cell"></div>
+              <div class="ship-cell"></div>
+              <div class="ship-cell"></div>
+            </div>
+            <div class="ship-piece" draggable="true" data-size="2" data-orientation="horizontal">
+              <div class="ship-cell"></div>
+              <div class="ship-cell"></div>
+            </div>
+            <div class="ship-piece" draggable="true" data-size="2" data-orientation="horizontal">
+              <div class="ship-cell"></div>
+              <div class="ship-cell"></div>
+            </div>
+            <div class="ship-piece" draggable="true" data-size="2" data-orientation="horizontal">
+              <div class="ship-cell"></div>
+              <div class="ship-cell"></div>
+            </div>
+          </div>
+
+          <div class="boards-row">
+            <div class="board-block">
+              <div class="board-title" id="boardPlayer1Label">Jogador 1</div>
+              <div id="myBoard" class="board"></div>
+            </div>
+            <div class="board-block">
+              <div class="board-title" id="boardPlayer2Label">Jogador 2</div>
+              <div id="enemyBoard" class="board"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="video-column">
+            <div class="video-wrapper">
+              <video id="localVideo" autoplay muted playsinline></video>
+              <div class="video-overlay">
+                <span id="localNameLabel">Local</span>
+                <div class="video-controls">
+                  <button class="video-ctl-btn" id="toggleLocalAudio"><span>🔇</span></button>
+                </div>
+              </div>
+            </div>
+            <div class="video-wrapper">
+              <video id="remoteVideo" autoplay playsinline></video>
+              <div class="video-overlay">
+                <span id="remoteNameLabel">Remoto</span>
+                <div class="video-controls">
+                  <button class="video-ctl-btn" id="toggleRemoteAudio"><span>🔊</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="bottom-layout">
+        <section class="panel">
+          <div class="bottom-grid">
+
+            <div class="panel-block">
+              <div class="panel-header small">
+                <strong>Jogadores no lobby</strong>
+              </div>
+              <div class="list flex-fill">
+                <ul id="playersList"></ul>
+              </div>
+            </div>
+
+            <div class="panel-block">
+              <div class="panel-header small">
+                <strong>Fila de espera (máx. 10)</strong>
+              </div>
+              <div class="list flex-fill">
+                <ul id="queueList"></ul>
+              </div>
+            </div>
+
+            <div class="panel-block panel-chat">
+              <div class="panel-header small">
+                <strong>Chat</strong>
+              </div>
+              <div class="chat-box flex-fill">
+                <div class="chat-messages" id="chatMessages"></div>
+                <div class="chat-input">
+                  <textarea id="chatInput" rows="3" placeholder="Escrever no lobby..."></textarea>
+                  <button class="btn" id="chatSend">Enviar</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel-block">
+              <div class="panel-header small">
+                <strong>Pontuação</strong>
+                <span id="lobbyCount"></span>
+              </div>
+              <div class="list" style="margin-bottom:0.5rem;">
+                <ul id="rankingList"></ul>
+              </div>
+              <div class="actions-row" style="margin-top:0.25rem;">
+                <button class="btn" id="readyButton">Pronto para jogar</button>
+                <button class="btn secondary" id="queueButton">Entrar / sair da fila</button>
+              </div>
+              <div class="status" id="gameStatus" style="margin-top:0.4rem;"></div>
+              <div class="status" id="voteStatus" style="margin-top:0.25rem;"></div>
+            </div>
+
+          </div>
+        </section>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/lobby.js"></script>
+</body>
+</html>

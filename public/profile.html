@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <title>Perfil Battleship</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="main-shell">
+    <header>
+      <div class="brand">
+        <div class="brand-logo">BS</div>
+        <div>
+          <div class="brand-title">Meu perfil</div>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="icon-btn" onclick="window.location.href='lobby.html'">
+          <span>⏎</span>
+          <span>voltar</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <div class="card-grid" style="max-width:900px;">
+        <section class="card">
+          <div class="card-inner">
+            <h2>Avatar</h2>
+            <p>Eu deixo trocar o avatar ou enviar uma imagem nova.</p>
+
+            <div class="status" id="nickDisplay"></div>
+
+            <div class="avatar-options" style="margin-top:0.75rem;">
+              <label class="avatar-option">
+                <input type="radio" name="avatarPreset" value="avatar1" checked>
+                <span class="avatar1">🚢</span>
+              </label>
+              <label class="avatar-option">
+                <input type="radio" name="avatarPreset" value="avatar2">
+                <span class="avatar2">🌊</span>
+              </label>
+              <label class="avatar-option">
+                <input type="radio" name="avatarPreset" value="avatar3">
+                <span class="avatar3">🎯</span>
+              </label>
+            </div>
+
+            <div style="margin-top:0.75rem">
+              <label for="avatarUpload">Ou enviar imagem</label>
+              <input id="avatarUpload" type="file" accept="image/*">
+            </div>
+
+            <div class="actions-row">
+              <button class="btn" id="saveAvatar">Salvar avatar</button>
+            </div>
+
+            <div class="status" id="avatarStatus"></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-inner">
+            <h2>Senha</h2>
+            <p>Eu troco a senha depois de conferir a senha atual.</p>
+
+            <div>
+              <label for="currentPassword">Senha atual</label>
+              <input id="currentPassword" type="password" autocomplete="current-password">
+            </div>
+
+            <div style="margin-top:0.5rem;">
+              <label for="newPassword">Nova senha</label>
+              <input id="newPassword" type="password" autocomplete="new-password">
+            </div>
+
+            <div class="actions-row">
+              <button class="btn" id="changePassword">Atualizar senha</button>
+            </div>
+
+            <div class="status" id="passwordStatus"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/profile.js"></script>
+</body>
+</html>
